@@ -1385,7 +1385,7 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-black/10">
         <div>
           <h2 class="text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-ink">香港 16 大遊車河路線</h2>
-          <p class="text-sm sm:text-base text-muted mt-2">先睇 5 條最熱門，撳「展開」睇晒全部 16 條。每條附按實際 KM 比例移動嘅 P 牌車進度軌道（點擊／懸停重播）、單程／來回約數 KM、隧道費、折後油電費估算、5 級難度同 Google Map。</p>
+          <p class="text-sm sm:text-base text-muted mt-2">先睇 5 條最熱門，撳「展開」睇晒全部 16 條。每條標明單程／來回約數 KM、隧道費、折後油電費估算、5 級難度、P 牌適合度同 Google Map。</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button onclick="setRouteFilter('all')" data-diff="all" class="route-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ink text-white transition">全部 (16)</button>
@@ -2630,10 +2630,10 @@
               </div>
 
               <!-- Horizontal Parallel P-Plate Private Car Distance Track + Synced Progress Fill -->
-              <div onclick="replayRouteCar('${r.id}')" onmouseenter="replayRouteCar('${r.id}')" class="cursor-pointer rounded-2xl bg-surface hover:bg-surface/80 border border-black/[0.06] px-4 pt-3 pb-6 space-y-1.5 transition" title="點擊或移過重播 P 牌車行車比例動畫">
+              <div onclick="replayRouteCar('${r.id}')" onmouseenter="replayRouteCar('${r.id}')" class="cursor-pointer rounded-2xl bg-surface hover:bg-surface/80 border border-black/[0.06] px-4 pt-3 pb-6 space-y-1.5 transition">
                 <div class="flex items-center justify-between text-[10px] font-mono text-muted">
-                  <span>0 km 起點（每格 5 km · 比例時長 ${durSec}s）</span>
-                  <span class="font-bold text-ink">🏁 單程約 ${r.km} km ▸ 重播</span>
+                  <span>0 km</span>
+                  <span class="font-bold text-ink">🏁 單程約 ${r.km} km</span>
                 </div>
                 <div class="relative h-7 bg-white rounded-full border border-black/10">
                   <div class="absolute inset-0 rounded-full overflow-hidden pointer-events-none">
