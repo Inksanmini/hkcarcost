@@ -209,17 +209,17 @@
       will-change: left;
     }
 
-    /* HK Street Strip Horizontal Traffic (Strictly parallel horizontal movement) */
+    /* HK Street Strip Horizontal Traffic (Centered in each lane, identical speed per lane = zero overlap) */
     @keyframes driveRight {
-      0% { transform: translateX(-160px); }
-      100% { transform: translateX(calc(100vw + 160px)); }
+      0% { transform: translate3d(-150px, -50%, 0); }
+      100% { transform: translate3d(calc(100vw + 150px), -50%, 0); }
     }
     @keyframes driveLeft {
-      0% { transform: translateX(calc(100vw + 160px)); }
-      100% { transform: translateX(-160px); }
+      0% { transform: translate3d(calc(100vw + 150px), -50%, 0); }
+      100% { transform: translate3d(-150px, -50%, 0); }
     }
-    .hk-veh-right { animation: driveRight var(--dur, 18s) linear var(--delay, 0s) infinite; will-change: transform; }
-    .hk-veh-left { animation: driveLeft var(--dur, 22s) linear var(--delay, 0s) infinite; will-change: transform; }
+    .hk-veh-right { position: absolute; top: 50%; left: 0; animation: driveRight var(--dur, 24s) linear var(--delay, 0s) infinite; will-change: transform; }
+    .hk-veh-left { position: absolute; top: 50%; left: 0; animation: driveLeft var(--dur, 26s) linear var(--delay, 0s) infinite; will-change: transform; }
 
     @keyframes taxiBlink {
       0%, 49% { opacity: 1; }
@@ -481,82 +481,152 @@
       <div id="hero-thumbs" class="grid grid-cols-5 gap-2 sm:gap-3"></div>
     </div>
 
-    <!-- HK Street Parallel Horizontal Transport Strip (Red Taxi + Green/Red Coaster Minibus + Tram, zero text on vehicles, no red box on minibus, subtle headlight glow) -->
-    <div class="relative z-10 w-full h-14 bg-[#0D0E12] border-t border-b border-white/10 overflow-hidden select-none pointer-events-none" aria-hidden="true">
-      <div class="absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 text-white/15 km-lane-flow"></div>
+    <!-- Authentic 2-Lane Hong Kong Road Strip (Left-Hand Traffic: Top Lane →, Bottom Lane ←; Equal Speed per Lane = Zero Overlap; Every Vehicle Centered in Lane) -->
+    <div class="relative z-10 w-full bg-[#12141A] border-t-2 border-b-2 border-white/20 overflow-hidden select-none pointer-events-none" aria-hidden="true">
 
-      <!-- Lane 1 (Going Right): HK Red Taxi with headlight beam -->
-      <div class="absolute top-1.5 left-0 hk-veh-right" style="--dur:16s;--delay:-2s;">
-        <svg width="78" height="22" viewBox="0 0 78 22" fill="none">
-          <polygon points="53,12.5 76,9.5 76,17 53,14.5" fill="url(#beamR)" opacity="0.55"/>
-          <defs><linearGradient id="beamR" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#FEF08A" stop-opacity="0"/></linearGradient></defs>
-          <rect x="23" y="1" width="10" height="3.5" rx="1.2" fill="#FDE68A" class="taxi-sign-blink"/>
-          <path d="M12 10 L17 4.5 H38 L44 10 Z" fill="#E5E7EB"/>
-          <rect x="18.5" y="5.8" width="8" height="3.6" rx="0.8" fill="#1F2937"/>
-          <rect x="28.5" y="5.8" width="8.5" height="3.6" rx="0.8" fill="#1F2937"/>
-          <rect x="4" y="10" width="49" height="7" rx="2.5" fill="#D92D20"/>
-          <rect x="51" y="11.5" width="2.5" height="2.5" rx="0.6" fill="#FEF08A"/>
-          <rect x="4" y="11.5" width="2.2" height="2.5" rx="0.6" fill="#FCA5A5"/>
-          <circle cx="15" cy="17.5" r="3.5" fill="#111827" stroke="#9CA3AF" stroke-width="1.2"/>
-          <circle cx="43" cy="17.5" r="3.5" fill="#111827" stroke="#9CA3AF" stroke-width="1.2"/>
-        </svg>
+      <!-- TOP LANE: Eastbound → (All 3 vehicles share exact 24s duration & 8s spacing = mathematically zero overlap) -->
+      <div class="relative w-full h-11 overflow-hidden">
+        <!-- Subtle painted road lane direction arrows -->
+        <div class="absolute inset-0 flex items-center justify-around text-white/[0.08] font-mono text-xs tracking-widest">
+          <span>──▶</span><span>──▶</span><span>──▶</span><span>──▶</span>
+        </div>
+
+        <!-- Lane 1 Vehicle 1: HK Red Taxi (Crown Comfort) -->
+        <div class="hk-veh-right" style="--dur:24s;--delay:0s;">
+          <svg width="82" height="26" viewBox="0 0 82 26" fill="none">
+            <defs><linearGradient id="beamT1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#FEF08A" stop-opacity="0"/></linearGradient></defs>
+            <polygon points="57,14.5 80,11 80,19.5 57,16.8" fill="url(#beamT1)" opacity="0.5"/>
+            <rect x="24" y="2" width="11" height="3.6" rx="1.2" fill="#FDE68A" class="taxi-sign-blink"/>
+            <path d="M12 11.5 L17.5 5.5 H40 L46 11.5 Z" fill="#E5E7EB"/>
+            <rect x="19" y="6.8" width="9" height="4" rx="0.8" fill="#1F2937"/>
+            <rect x="30" y="6.8" width="9.5" height="4" rx="0.8" fill="#1F2937"/>
+            <rect x="4" y="11.5" width="53" height="8" rx="2.5" fill="#D92D20"/>
+            <rect x="3" y="16.5" width="55" height="2" rx="0.8" fill="#D1D5DB"/>
+            <rect x="55" y="13" width="2.5" height="2.6" rx="0.6" fill="#FEF08A"/>
+            <rect x="4" y="13" width="2.2" height="2.6" rx="0.6" fill="#FCA5A5"/>
+            <circle cx="16" cy="20" r="3.8" fill="#111827" stroke="#9CA3AF" stroke-width="1.3"/>
+            <circle cx="45" cy="20" r="3.8" fill="#111827" stroke="#9CA3AF" stroke-width="1.3"/>
+          </svg>
+        </div>
+
+        <!-- Lane 1 Vehicle 2: HK Private Car — Pearl White 7-Seater MPV (Alphard / Noah Style) -->
+        <div class="hk-veh-right" style="--dur:24s;--delay:-8s;">
+          <svg width="88" height="28" viewBox="0 0 88 28" fill="none">
+            <defs><linearGradient id="beamMpv" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="100%" stop-color="#E0F2FE" stop-opacity="0"/></linearGradient></defs>
+            <polygon points="64,16 86,12.5 86,21 64,18.5" fill="url(#beamMpv)" opacity="0.5"/>
+            <!-- Tall boxy pearl-white MPV silhouette -->
+            <path d="M5 6.5 C5 5 6.2 4 7.8 4 H46 C49.5 4 53 6 56 10 L62 11.5 C63.5 12 64.5 13.5 64.5 15.5 V20.5 C64.5 21.5 63.6 22.2 62.5 22.2 H6.5 C5.4 22.2 4.5 21.5 4.5 20.5 Z" fill="#F8FAFC"/>
+            <!-- Privacy dark glass windows -->
+            <rect x="8.5" y="6.2" width="12" height="5.8" rx="1" fill="#1E293B"/>
+            <rect x="22.5" y="6.2" width="13.5" height="5.8" rx="1" fill="#1E293B"/>
+            <path d="M38 6.2 H46.5 L53 11.8 H38 Z" fill="#334155"/>
+            <!-- Sliding door track & chrome accent -->
+            <line x1="21.5" y1="13" x2="36.5" y2="13" stroke="#CBD5E1" stroke-width="1"/>
+            <line x1="37" y1="6" x2="37" y2="21.5" stroke="#CBD5E1" stroke-width="0.9"/>
+            <rect x="61.5" y="14" width="3" height="2.4" rx="0.6" fill="#E0F2FE"/>
+            <rect x="4.5" y="13.5" width="2" height="3.2" rx="0.5" fill="#EF4444"/>
+            <circle cx="16.5" cy="22.2" r="3.9" fill="#111827" stroke="#CBD5E1" stroke-width="1.3"/>
+            <circle cx="52.5" cy="22.2" r="3.9" fill="#111827" stroke="#CBD5E1" stroke-width="1.3"/>
+          </svg>
+        </div>
+
+        <!-- Lane 1 Vehicle 3: HK Private Car — Electric Fastback Sedan (Model 3 Style) -->
+        <div class="hk-veh-right" style="--dur:24s;--delay:-16s;">
+          <svg width="84" height="24" viewBox="0 0 84 24" fill="none">
+            <defs><linearGradient id="beamEv" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#BAE6FD"/><stop offset="100%" stop-color="#BAE6FD" stop-opacity="0"/></linearGradient></defs>
+            <polygon points="60,13.5 82,10.5 82,18 60,15.8" fill="url(#beamEv)" opacity="0.55"/>
+            <!-- Sleek fastback aerodynamic silhouette -->
+            <path d="M4 13.5 L8 10.5 L19 5.5 C25 4.2 34 4.2 41 6.2 L51 10.5 L59 12 C60.5 12.4 61 13.6 61 15 V17.5 C61 18.4 60.2 19 59.2 19 H5.8 C4.8 19 4 18.3 4 17.3 Z" fill="#94A3B8"/>
+            <!-- Panoramic glass canopy -->
+            <path d="M16.5 10.2 L22 6.6 C27 5.7 33.5 5.8 39 7.2 L46.5 10.2 Z" fill="#0F172A"/>
+            <line x1="31" y1="6" x2="31" y2="10.2" stroke="#475569" stroke-width="0.9"/>
+            <rect x="57.5" y="13" width="3.2" height="1.8" rx="0.6" fill="#E0F2FE"/>
+            <rect x="4" y="13.2" width="2.5" height="2" rx="0.5" fill="#F87171"/>
+            <circle cx="16.5" cy="19" r="3.7" fill="#111827" stroke="#CBD5E1" stroke-width="1.3"/>
+            <circle cx="48.5" cy="19" r="3.7" fill="#111827" stroke="#CBD5E1" stroke-width="1.3"/>
+          </svg>
+        </div>
       </div>
 
-      <!-- Lane 1 (Going Right): HK Green Minibus (Coaster proportions, NO text, NO red box) -->
-      <div class="absolute top-1 left-0 hk-veh-right" style="--dur:22s;--delay:-11s;">
-        <svg width="86" height="25" viewBox="0 0 86 25" fill="none">
-          <polygon points="65,16 84,13 84,20 65,18" fill="url(#beamR)" opacity="0.45"/>
-          <rect x="22" y="1" width="18" height="2.6" rx="1" fill="#D1D5DB"/>
-          <path d="M4 5.5 C4 4.4 4.9 3.6 6 3.6 H58 C60.5 3.6 62.5 5.2 63.5 8 L65 13.5 V19.5 C65 20.3 64.3 21 63.5 21 H5.5 C4.7 21 4 20.3 4 19.5 Z" fill="#F9FAFB"/>
-          <path d="M5 3.6 H58 C60 3.6 61.5 4.8 62.5 6.8 H4.2 V4.5 C4.2 4 4.5 3.6 5 3.6 Z" fill="#008A5E"/>
-          <rect x="4" y="14" width="61" height="7" rx="1.5" fill="#008A5E"/>
-          <rect x="7" y="7.8" width="9" height="4.8" rx="0.8" fill="#1F2937"/>
-          <rect x="18" y="7.8" width="9" height="4.8" rx="0.8" fill="#1F2937"/>
-          <rect x="29" y="7.8" width="9" height="4.8" rx="0.8" fill="#1F2937"/>
-          <rect x="40" y="7.8" width="8.5" height="4.8" rx="0.8" fill="#1F2937"/>
-          <line x1="50" y1="7.4" x2="50" y2="20" stroke="#9CA3AF" stroke-width="0.9"/>
-          <path d="M52 7.8 H60.5 L62.3 12.6 H52 Z" fill="#1F2937"/>
-          <rect x="63" y="15.2" width="2" height="2.4" rx="0.5" fill="#FEF08A"/>
-          <circle cx="16" cy="21" r="3.4" fill="#111827" stroke="#9CA3AF" stroke-width="1.2"/>
-          <circle cx="54" cy="21" r="3.4" fill="#111827" stroke="#9CA3AF" stroke-width="1.2"/>
-        </svg>
-      </div>
+      <!-- CENTER DASHED WHITE LANE DIVIDER -->
+      <div class="w-full h-[2px] text-white/35 km-lane-flow"></div>
 
-      <!-- Lane 2 (Going Left): HK Red Minibus (Coaster proportions, NO text, NO red box) -->
-      <div class="absolute bottom-1 left-0 hk-veh-left" style="--dur:20s;--delay:-5s;">
-        <svg width="86" height="25" viewBox="0 0 86 25" fill="none" style="transform: scaleX(-1);">
-          <polygon points="65,16 84,13 84,20 65,18" fill="url(#beamR)" opacity="0.45"/>
-          <rect x="22" y="1" width="18" height="2.6" rx="1" fill="#D1D5DB"/>
-          <path d="M4 5.5 C4 4.4 4.9 3.6 6 3.6 H58 C60.5 3.6 62.5 5.2 63.5 8 L65 13.5 V19.5 C65 20.3 64.3 21 63.5 21 H5.5 C4.7 21 4 20.3 4 19.5 Z" fill="#FEFCE8"/>
-          <path d="M5 3.6 H58 C60 3.6 61.5 4.8 62.5 6.8 H4.2 V4.5 C4.2 4 4.5 3.6 5 3.6 Z" fill="#DC2626"/>
-          <rect x="4" y="14" width="61" height="7" rx="1.5" fill="#DC2626"/>
-          <rect x="7" y="7.8" width="9" height="4.8" rx="0.8" fill="#1F2937"/>
-          <rect x="18" y="7.8" width="9" height="4.8" rx="0.8" fill="#1F2937"/>
-          <rect x="29" y="7.8" width="9" height="4.8" rx="0.8" fill="#1F2937"/>
-          <rect x="40" y="7.8" width="8.5" height="4.8" rx="0.8" fill="#1F2937"/>
-          <line x1="50" y1="7.4" x2="50" y2="20" stroke="#9CA3AF" stroke-width="0.9"/>
-          <path d="M52 7.8 H60.5 L62.3 12.6 H52 Z" fill="#1F2937"/>
-          <rect x="63" y="15.2" width="2" height="2.4" rx="0.5" fill="#FEF08A"/>
-          <circle cx="16" cy="21" r="3.4" fill="#111827" stroke="#9CA3AF" stroke-width="1.2"/>
-          <circle cx="54" cy="21" r="3.4" fill="#111827" stroke="#9CA3AF" stroke-width="1.2"/>
-        </svg>
-      </div>
+      <!-- BOTTOM LANE: Westbound ← (All 3 vehicles share exact 26s duration & 8.67s spacing = mathematically zero overlap) -->
+      <div class="relative w-full h-11 overflow-hidden">
+        <!-- Subtle painted road lane direction arrows -->
+        <div class="absolute inset-0 flex items-center justify-around text-white/[0.08] font-mono text-xs tracking-widest">
+          <span>◀──</span><span>◀──</span><span>◀──</span><span>◀──</span>
+        </div>
 
-      <!-- Lane 2 (Going Left): Classic HK Double-Decker Tram (zero text) -->
-      <div class="absolute bottom-1 left-0 hk-veh-left" style="--dur:28s;--delay:-15s;">
-        <svg width="54" height="26" viewBox="0 0 54 26" fill="none">
-          <line x1="27" y1="0" x2="27" y2="3" stroke="#9CA3AF" stroke-width="1.2"/>
-          <rect x="5" y="3" width="44" height="19" rx="2" fill="#065F46" stroke="#34D399" stroke-width="0.8"/>
-          <rect x="8" y="5.5" width="7" height="4.5" rx="0.6" fill="#FEF3C7"/>
-          <rect x="17" y="5.5" width="7" height="4.5" rx="0.6" fill="#FEF3C7"/>
-          <rect x="26" y="5.5" width="7" height="4.5" rx="0.6" fill="#FEF3C7"/>
-          <rect x="35" y="5.5" width="11" height="4.5" rx="0.6" fill="#FEF3C7"/>
-          <rect x="8" y="12.5" width="9" height="4.8" rx="0.6" fill="#D1FAE5"/>
-          <rect x="19" y="12.5" width="9" height="4.8" rx="0.6" fill="#D1FAE5"/>
-          <rect x="30" y="12.5" width="9" height="4.8" rx="0.6" fill="#D1FAE5"/>
-          <circle cx="15" cy="23" r="2.2" fill="#9CA3AF"/>
-          <circle cx="39" cy="23" r="2.2" fill="#9CA3AF"/>
-        </svg>
+        <!-- Lane 2 Vehicle 1: Authentic HK Green Minibus (Toyota Coaster: Cream-Yellow body + Green roof + Green belt stripe, NO text, NO red box) -->
+        <div class="hk-veh-left" style="--dur:26s;--delay:-2s;">
+          <svg width="96" height="30" viewBox="0 0 96 30" fill="none" style="transform: scaleX(-1);">
+            <defs><linearGradient id="beamGb" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#FEF08A" stop-opacity="0"/></linearGradient></defs>
+            <polygon points="73,19.5 94,16 94,24.5 73,21.5" fill="url(#beamGb)" opacity="0.45"/>
+            <!-- White roof AC pod -->
+            <rect x="26" y="1.5" width="22" height="3" rx="1.2" fill="#E5E7EB"/>
+            <!-- Iconic Coaster cream-yellow tall box body (flat vertical rear, short blunt nose) -->
+            <path d="M4 6.5 C4 5.2 5 4.2 6.4 4.2 H64.5 C67.8 4.2 70.2 6.2 71.5 9.8 L73.5 16.5 V23.5 C73.5 24.4 72.7 25.2 71.8 25.2 H5.8 C4.8 25.2 4 24.4 4 23.5 Z" fill="#FDE68A"/>
+            <!-- Signature HK Green Minibus Roof Cap -->
+            <path d="M5.5 4.2 H64.5 C67 4.2 69 5.5 70.2 7.8 H4.2 V5.5 C4.2 4.8 4.8 4.2 5.5 4.2 Z" fill="#008A5E"/>
+            <!-- Signature HK Green Waist Belt Stripe -->
+            <rect x="4" y="16.2" width="69.5" height="3" fill="#008A5E"/>
+            <!-- Crisp row of dark tinted passenger windows + sliding door seam + cab windshield -->
+            <rect x="7.5" y="9" width="10.5" height="5.8" rx="1" fill="#1E293B"/>
+            <rect x="20" y="9" width="10.5" height="5.8" rx="1" fill="#1E293B"/>
+            <rect x="32.5" y="9" width="10.5" height="5.8" rx="1" fill="#1E293B"/>
+            <rect x="45" y="9" width="9.5" height="5.8" rx="1" fill="#1E293B"/>
+            <line x1="56.5" y1="8.5" x2="56.5" y2="24.5" stroke="#B45309" stroke-opacity="0.45" stroke-width="1"/>
+            <path d="M58.5 9 H68.5 L70.8 14.8 H58.5 Z" fill="#1E293B"/>
+            <!-- Headlight & tail light -->
+            <rect x="71" y="19.8" width="2.5" height="2.6" rx="0.5" fill="#FEF08A"/>
+            <rect x="4" y="19.8" width="2" height="2.6" rx="0.5" fill="#EF4444"/>
+            <circle cx="18" cy="25.2" r="4" fill="#111827" stroke="#9CA3AF" stroke-width="1.3"/>
+            <circle cx="60" cy="25.2" r="4" fill="#111827" stroke="#9CA3AF" stroke-width="1.3"/>
+          </svg>
+        </div>
+
+        <!-- Lane 2 Vehicle 2: HK Private Car — Compact Hatchback with P-Plate (Jazz / Fit Style) -->
+        <div class="hk-veh-left" style="--dur:26s;--delay:-10.67s;">
+          <svg width="78" height="25" viewBox="0 0 78 25" fill="none" style="transform: scaleX(-1);">
+            <defs><linearGradient id="beamHb" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="100%" stop-color="#E0F2FE" stop-opacity="0"/></linearGradient></defs>
+            <polygon points="54,14.5 76,11.5 76,19 54,16.8" fill="url(#beamHb)" opacity="0.5"/>
+            <!-- Compact 5-door hatchback body -->
+            <path d="M6 12 L10 5.5 C11.5 4.6 13.5 4.4 16 4.4 H32 C36 4.4 39.5 6.4 43 10.2 L52 11.8 C53.8 12.2 54.5 13.5 54.5 15 V18.5 C54.5 19.4 53.7 20 52.8 20 H7.5 C6.4 20 5.5 19.2 5.5 18 V13.5 C5.5 12.8 5.7 12.4 6 12 Z" fill="#38BDF8"/>
+            <path d="M12.5 10.5 L15 6.2 H26 V10.5 Z" fill="#0F172A"/>
+            <path d="M28 6.2 H34 L40 10.5 H28 Z" fill="#0F172A"/>
+            <!-- Crisp Red-on-White P-Plate on Rear Window -->
+            <rect x="7" y="7.5" width="6.2" height="6.2" rx="1" fill="#FFFFFF" stroke="#D92D20" stroke-width="1.1"/>
+            <rect x="51.5" y="13.5" width="2.8" height="2.2" rx="0.5" fill="#FEF08A"/>
+            <rect x="5.5" y="13.5" width="2" height="2.5" rx="0.5" fill="#EF4444"/>
+            <circle cx="16.5" cy="20" r="3.6" fill="#111827" stroke="#CBD5E1" stroke-width="1.2"/>
+            <circle cx="43.5" cy="20" r="3.6" fill="#111827" stroke="#CBD5E1" stroke-width="1.2"/>
+          </svg>
+        </div>
+
+        <!-- Lane 2 Vehicle 3: Authentic HK Red Minibus (Toyota Coaster: Cream-Yellow body + Red roof + Red belt stripe, NO text, NO red box) -->
+        <div class="hk-veh-left" style="--dur:26s;--delay:-19.33s;">
+          <svg width="96" height="30" viewBox="0 0 96 30" fill="none" style="transform: scaleX(-1);">
+            <defs><linearGradient id="beamRb" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#FEF08A" stop-opacity="0"/></linearGradient></defs>
+            <polygon points="73,19.5 94,16 94,24.5 73,21.5" fill="url(#beamRb)" opacity="0.45"/>
+            <rect x="26" y="1.5" width="22" height="3" rx="1.2" fill="#E5E7EB"/>
+            <path d="M4 6.5 C4 5.2 5 4.2 6.4 4.2 H64.5 C67.8 4.2 70.2 6.2 71.5 9.8 L73.5 16.5 V23.5 C73.5 24.4 72.7 25.2 71.8 25.2 H5.8 C4.8 25.2 4 24.4 4 23.5 Z" fill="#FDE68A"/>
+            <!-- Signature HK Red Minibus Roof Cap -->
+            <path d="M5.5 4.2 H64.5 C67 4.2 69 5.5 70.2 7.8 H4.2 V5.5 C4.2 4.8 4.8 4.2 5.5 4.2 Z" fill="#DC2626"/>
+            <!-- Signature HK Red Waist Belt Stripe -->
+            <rect x="4" y="16.2" width="69.5" height="3" fill="#DC2626"/>
+            <rect x="7.5" y="9" width="10.5" height="5.8" rx="1" fill="#1E293B"/>
+            <rect x="20" y="9" width="10.5" height="5.8" rx="1" fill="#1E293B"/>
+            <rect x="32.5" y="9" width="10.5" height="5.8" rx="1" fill="#1E293B"/>
+            <rect x="45" y="9" width="9.5" height="5.8" rx="1" fill="#1E293B"/>
+            <line x1="56.5" y1="8.5" x2="56.5" y2="24.5" stroke="#B45309" stroke-opacity="0.45" stroke-width="1"/>
+            <path d="M58.5 9 H68.5 L70.8 14.8 H58.5 Z" fill="#1E293B"/>
+            <rect x="71" y="19.8" width="2.5" height="2.6" rx="0.5" fill="#FEF08A"/>
+            <rect x="4" y="19.8" width="2" height="2.6" rx="0.5" fill="#EF4444"/>
+            <circle cx="18" cy="25.2" r="4" fill="#111827" stroke="#9CA3AF" stroke-width="1.3"/>
+            <circle cx="60" cy="25.2" r="4" fill="#111827" stroke="#9CA3AF" stroke-width="1.3"/>
+          </svg>
+        </div>
       </div>
     </div>
   </section>
@@ -646,11 +716,11 @@
         <span class="font-mono text-[11px] font-black tracking-wider">KM 01</span>
         <span class="text-[11px] font-bold">5 題引導揀車</span>
       </div>
-      <div class="relative flex-1 h-5 flex flex-col justify-center gap-1.5 overflow-hidden">
-        <div class="h-[2px] w-full text-black/15 km-lane-flow"></div>
-        <div class="h-[2px] w-full text-appleBlue/25 km-lane-flow"></div>
-        <div class="km-mini-car" style="--gdur:8.5s;--gdelay:-1s;">
-          <svg width="34" height="14" viewBox="0 0 34 14" fill="none"><path d="M7 6.5 L10.5 2.5 H22 L26 6.5 Z" fill="#E5E7EB"/><rect x="2" y="6.5" width="30" height="4.8" rx="2" fill="#D92D20"/><circle cx="9" cy="11.5" r="2" fill="#111827"/><circle cx="25" cy="11.5" r="2" fill="#111827"/></svg>
+      <div class="relative flex-1 h-7 rounded-full bg-black/[0.04] border border-black/10 overflow-hidden">
+        <div class="absolute inset-x-0 top-0.5 h-[1px] text-black/10 km-lane-flow"></div>
+        <div class="absolute inset-x-0 bottom-0.5 h-[1px] text-black/10 km-lane-flow"></div>
+        <div class="km-mini-car" style="--gdur:9s;--gdelay:-1s;">
+          <svg width="42" height="16" viewBox="0 0 42 16" fill="none"><path d="M4 8.5 L7 3.8 C8 3.1 9.5 3 11.5 3 H23 C26 3 28.5 4.4 31 7 L37 8.2 C38.5 8.5 39 9.5 39 10.6 V12.5 C39 13.1 38.4 13.6 37.8 13.6 H5 C4.3 13.6 3.8 13 3.8 12.2 Z" fill="#0071E3"/><path d="M9 7.2 L11 4.2 H19 V7.2 Z" fill="#E0F2FE"/><path d="M20.5 4.2 H25 L29 7.2 H20.5 Z" fill="#E0F2FE"/><circle cx="11.5" cy="13.6" r="2.3" fill="#111827" stroke="#9CA3AF" stroke-width="0.9"/><circle cx="31.5" cy="13.6" r="2.3" fill="#111827" stroke="#9CA3AF" stroke-width="0.9"/></svg>
         </div>
       </div>
       <span class="font-mono text-[11px] text-muted shrink-0">36 款車智能配對</span>
@@ -694,11 +764,11 @@
         <span class="font-mono text-[11px] font-black tracking-wider">KM 02</span>
         <span class="text-[11px] font-bold">養車配置器</span>
       </div>
-      <div class="relative flex-1 h-5 flex flex-col justify-center gap-1.5 overflow-hidden">
-        <div class="h-[2px] w-full text-black/15 km-lane-flow"></div>
-        <div class="h-[2px] w-full text-hkGreen/25 km-lane-flow"></div>
-        <div class="km-mini-car" style="--gdur:10.5s;--gdelay:-4s;">
-          <svg width="38" height="15" viewBox="0 0 38 15" fill="none"><rect x="12" y="1" width="10" height="1.8" rx="0.8" fill="#D1D5DB"/><path d="M2 3.5 C2 2.8 2.6 2.3 3.3 2.3 H32 C33.5 2.3 34.8 3.2 35.4 5 L36 8.5 V11.5 C36 12 35.6 12.4 35 12.4 H3 C2.4 12.4 2 12 2 11.5 Z" fill="#F9FAFB"/><rect x="2" y="2.3" width="32" height="2.2" fill="#008A5E"/><rect x="2" y="8.2" width="34" height="4.2" rx="1" fill="#008A5E"/><rect x="5" y="4.8" width="5" height="2.8" rx="0.5" fill="#1F2937"/><rect x="12" y="4.8" width="5" height="2.8" rx="0.5" fill="#1F2937"/><rect x="19" y="4.8" width="5" height="2.8" rx="0.5" fill="#1F2937"/><rect x="26" y="4.8" width="6.5" height="2.8" rx="0.5" fill="#1F2937"/><circle cx="9" cy="12.5" r="2" fill="#111827"/><circle cx="29" cy="12.5" r="2" fill="#111827"/></svg>
+      <div class="relative flex-1 h-7 rounded-full bg-black/[0.04] border border-black/10 overflow-hidden">
+        <div class="absolute inset-x-0 top-0.5 h-[1px] text-black/10 km-lane-flow"></div>
+        <div class="absolute inset-x-0 bottom-0.5 h-[1px] text-black/10 km-lane-flow"></div>
+        <div class="km-mini-car" style="--gdur:11s;--gdelay:-4s;">
+          <svg width="46" height="17" viewBox="0 0 46 17" fill="none"><rect x="14" y="1" width="12" height="1.8" rx="0.8" fill="#D1D5DB"/><path d="M2 4 C2 3.2 2.7 2.6 3.5 2.6 H38 C40 2.6 41.5 3.8 42.3 6 L43.5 10 V13.8 C43.5 14.3 43 14.8 42.4 14.8 H3.2 C2.5 14.8 2 14.3 2 13.8 Z" fill="#FDE68A"/><path d="M3 2.6 H38 C39.5 2.6 40.7 3.4 41.4 4.8 H2.2 V3.4 C2.2 3 2.6 2.6 3 2.6 Z" fill="#008A5E"/><rect x="2" y="9.6" width="41.5" height="2" fill="#008A5E"/><rect x="4.5" y="5.4" width="6" height="3.3" rx="0.6" fill="#1E293B"/><rect x="12" y="5.4" width="6" height="3.3" rx="0.6" fill="#1E293B"/><rect x="19.5" y="5.4" width="6" height="3.3" rx="0.6" fill="#1E293B"/><rect x="27" y="5.4" width="5.5" height="3.3" rx="0.6" fill="#1E293B"/><path d="M34.5 5.4 H40.5 L42 8.7 H34.5 Z" fill="#1E293B"/><circle cx="10.5" cy="14.8" r="2.3" fill="#111827" stroke="#9CA3AF" stroke-width="0.9"/><circle cx="35.5" cy="14.8" r="2.3" fill="#111827" stroke="#9CA3AF" stroke-width="0.9"/></svg>
         </div>
       </div>
       <span class="font-mono text-[11px] text-muted shrink-0">入手門檻 · 折後油費 · 隧道估算</span>
@@ -1201,11 +1271,11 @@
         <span class="font-mono text-[11px] font-black tracking-wider">KM 03</span>
         <span class="text-[11px] font-bold">36 款二手車</span>
       </div>
-      <div class="relative flex-1 h-5 flex flex-col justify-center gap-1.5 overflow-hidden">
-        <div class="h-[2px] w-full text-black/15 km-lane-flow"></div>
-        <div class="h-[2px] w-full text-appleBlue/25 km-lane-flow"></div>
+      <div class="relative flex-1 h-7 rounded-full bg-black/[0.04] border border-black/10 overflow-hidden">
+        <div class="absolute inset-x-0 top-0.5 h-[1px] text-black/10 km-lane-flow"></div>
+        <div class="absolute inset-x-0 bottom-0.5 h-[1px] text-black/10 km-lane-flow"></div>
         <div class="km-mini-car" style="--gdur:9.5s;--gdelay:-2.5s;">
-          <svg width="34" height="14" viewBox="0 0 34 14" fill="none"><path d="M7 6.5 L10.5 2.5 H22 L26 6.5 Z" fill="#0071E3"/><rect x="2" y="6.5" width="30" height="4.8" rx="2" fill="#1D1D1F"/><circle cx="9" cy="11.5" r="2" fill="#111827"/><circle cx="25" cy="11.5" r="2" fill="#111827"/></svg>
+          <svg width="44" height="15" viewBox="0 0 44 15" fill="none"><path d="M2 8.5 L5 6.5 L12.5 3 C16.5 2.1 22.5 2.1 27.5 3.5 L34.5 6.5 L40 7.5 C41 7.8 41.5 8.6 41.5 9.6 V11.5 C41.5 12.1 41 12.5 40.3 12.5 H3.5 C2.7 12.5 2 12 2 11.3 Z" fill="#64748B"/><path d="M10.5 6.3 L14.5 3.8 C18 3.2 22.5 3.3 26 4.2 L31.5 6.3 Z" fill="#0F172A"/><circle cx="11" cy="12.5" r="2.3" fill="#111827" stroke="#CBD5E1" stroke-width="0.9"/><circle cx="33" cy="12.5" r="2.3" fill="#111827" stroke="#CBD5E1" stroke-width="0.9"/></svg>
         </div>
       </div>
       <span class="font-mono text-[11px] text-muted shrink-0">即時搜尋 · 最多 5 車比較</span>
@@ -1298,11 +1368,11 @@
         <span class="font-mono text-[11px] font-black tracking-wider">KM 04</span>
         <span class="text-[11px] font-bold">16 條遊車河路線</span>
       </div>
-      <div class="relative flex-1 h-5 flex flex-col justify-center gap-1.5 overflow-hidden">
-        <div class="h-[2px] w-full text-black/15 km-lane-flow"></div>
-        <div class="h-[2px] w-full text-hkAmber/30 km-lane-flow"></div>
-        <div class="km-mini-car" style="--gdur:11s;--gdelay:-6s;">
-          <svg width="38" height="15" viewBox="0 0 38 15" fill="none"><rect x="12" y="1" width="10" height="1.8" rx="0.8" fill="#D1D5DB"/><path d="M2 3.5 C2 2.8 2.6 2.3 3.3 2.3 H32 C33.5 2.3 34.8 3.2 35.4 5 L36 8.5 V11.5 C36 12 35.6 12.4 35 12.4 H3 C2.4 12.4 2 12 2 11.5 Z" fill="#FEFCE8"/><rect x="2" y="2.3" width="32" height="2.2" fill="#DC2626"/><rect x="2" y="8.2" width="34" height="4.2" rx="1" fill="#DC2626"/><rect x="5" y="4.8" width="5" height="2.8" rx="0.5" fill="#1F2937"/><rect x="12" y="4.8" width="5" height="2.8" rx="0.5" fill="#1F2937"/><rect x="19" y="4.8" width="5" height="2.8" rx="0.5" fill="#1F2937"/><rect x="26" y="4.8" width="6.5" height="2.8" rx="0.5" fill="#1F2937"/><circle cx="9" cy="12.5" r="2" fill="#111827"/><circle cx="29" cy="12.5" r="2" fill="#111827"/></svg>
+      <div class="relative flex-1 h-7 rounded-full bg-black/[0.04] border border-black/10 overflow-hidden">
+        <div class="absolute inset-x-0 top-0.5 h-[1px] text-black/10 km-lane-flow"></div>
+        <div class="absolute inset-x-0 bottom-0.5 h-[1px] text-black/10 km-lane-flow"></div>
+        <div class="km-mini-car" style="--gdur:10.5s;--gdelay:-6s;">
+          <svg width="46" height="17" viewBox="0 0 46 17" fill="none"><path d="M3 4 C3 3 3.8 2.4 4.8 2.4 H30 C32.5 2.4 34.8 3.6 36.8 6.2 L41 7.2 C42 7.6 42.5 8.5 42.5 9.8 V13.2 C42.5 13.8 42 14.3 41.3 14.3 H4.2 C3.5 14.3 3 13.8 3 13.2 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/><rect x="5.5" y="4" width="8" height="3.8" rx="0.6" fill="#1E293B"/><rect x="15" y="4" width="9" height="3.8" rx="0.6" fill="#1E293B"/><path d="M25.5 4 H30.8 L35 7.8 H25.5 Z" fill="#334155"/><circle cx="11" cy="14.3" r="2.3" fill="#111827" stroke="#9CA3AF" stroke-width="0.9"/><circle cx="34.5" cy="14.3" r="2.3" fill="#111827" stroke="#9CA3AF" stroke-width="0.9"/></svg>
         </div>
       </div>
       <span class="font-mono text-[11px] text-muted shrink-0">P 牌比例行車軌道 · 打卡解鎖</span>
