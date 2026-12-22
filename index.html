@@ -870,8 +870,8 @@
             <!-- Share Actions -->
             <div class="pt-2 space-y-2.5">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <button type="button" onclick="copySummary()" class="btn-press w-full py-3 rounded-full bg-ink hover:bg-appleBlue text-white text-xs font-semibold">
-                  複製試算摘要（WhatsApp）
+                <button type="button" onclick="openShareImageModal()" class="btn-press w-full py-3 rounded-full bg-ink hover:bg-appleBlue text-white text-xs font-semibold">
+                  分享養車成本圖片
                 </button>
                 <button type="button" onclick="copyShareLink()" class="btn-press w-full py-3 rounded-full bg-white border border-black/15 hover:border-appleBlue hover:text-appleBlue text-ink text-xs font-semibold">
                   🔗 複製此設定連結
@@ -1591,6 +1591,39 @@
     </div>
   </div>
 
+  <!-- ==================== SHARE COST IMAGE MODAL ==================== -->
+  <div id="share-img-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this)closeShareImageModal()">
+    <div class="bg-white rounded-[28px] w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden shadow-2xl modal-pop">
+      <div class="px-5 py-4 border-b border-black/10 flex items-center justify-between bg-surface">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-ink">分享養車成本圖片</h3>
+          <p class="text-[11px] text-muted">已按你目前配置生成高清 PNG 圖片，可直接分享至 WhatsApp / IG</p>
+        </div>
+        <button type="button" onclick="closeShareImageModal()" aria-label="關閉圖片預覽" class="w-8 h-8 rounded-full bg-white border border-black/10 hover:bg-black/5 flex items-center justify-center text-sm font-bold text-ink shrink-0">✕</button>
+      </div>
+      <div class="overflow-y-auto p-4 sm:p-5 bg-[#12141A] flex items-center justify-center">
+        <img id="share-img-preview" alt="香港養車成本估算圖" class="w-full max-w-[380px] rounded-2xl shadow-2xl border border-white/10" />
+      </div>
+      <div class="p-4 sm:p-5 border-t border-black/10 space-y-2.5 bg-white">
+        <button type="button" onclick="shareCostImage()" class="btn-press w-full py-3 rounded-full bg-appleBlue hover:bg-appleBlueHover text-white text-xs sm:text-sm font-bold shadow-md shadow-appleBlue/25">
+          📤 直接分享圖片（WhatsApp / IG）
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="downloadCostImage()" class="btn-press py-2.5 rounded-full bg-ink hover:bg-black text-white text-xs font-semibold">
+            ⬇ 下載圖片 (PNG)
+          </button>
+          <button type="button" onclick="copyCostImage()" class="btn-press py-2.5 rounded-full bg-surface hover:bg-black/10 text-ink text-xs font-semibold">
+            複製圖片貼上
+          </button>
+        </div>
+        <div class="flex items-center justify-between pt-1 px-1 text-[11px] text-muted">
+          <span>亦需要純文字版？</span>
+          <button type="button" onclick="copySummary()" class="font-semibold text-appleBlue hover:underline">複製文字摘要</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== TOAST ==================== -->
   <div id="toast" role="status" aria-live="polite" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden bg-obsidian text-white px-5 py-2.5 rounded-full text-xs font-medium shadow-xl border border-white/15 modal-pop"><span id="toast-msg">已更新</span></div>
 
@@ -2271,7 +2304,20 @@
       drawDonut(items, totalMonthly);
       document.getElementById('breakdown-list').innerHTML = items.filter((i) => !i.hideZero || i.val > 0).map((i) => `<li class="flex items-center justify-between py-2"><span class="flex items-center gap-2 text-muted"><span class="w-2 h-2 rounded-full shrink-0" style="background:${i.color}"></span>${i.label}</span><span class="font-mono font-semibold text-ink tabular-nums">$${Math.round(i.val * mult).toLocaleString()} <span class="text-muted font-normal ml-1">(${totalMonthly > 0 ? Math.round((i.val / totalMonthly) * 100) : 0}%)</span></span></li>`).join('');
 
-      state.latestSummary = { totalMonthly, entryThreshold, standingMonthly, runningMonthly, km, parking, tunnel, fuelPrice };
+      const statusText = totalMonthly < 6000 ? '精明起步' : totalMonthly < 9500 ? '一般私家車水平' : '高開支警示';
+      const statusColor = totalMonthly < 6000 ? '#10B981' : totalMonthly < 9500 ? '#F59E0B' : '#EF4444';
+      const driverLabel = document.getElementById('calc-driver').options[document.getElementById('calc-driver').selectedIndex]?.text || '';
+      const typeLabel = { petrol: '汽油車 ICE', hybrid: '混能車 HYBRID', ev: '電動車 EV' }[state.vehicleType];
+      state.latestSummary = {
+        totalMonthly, mult, periodLabel: periodLabels[state.periodView],
+        entryThreshold, entryDetail: document.getElementById('out-entry-detail').textContent,
+        standingMonthly, runningMonthly, km, parking, tunnel, hourly, price,
+        fuelPrice, elecPrice, insAnnual: Math.round(baseIns), licAnnual: licenseAnnual,
+        perKm: km > 0 ? totalMonthly / km : 0, taxiRides: Math.round(totalMonthly / 120),
+        depYear: Math.round(price * 0.15), statusText, statusColor, driverLabel, typeLabel,
+        insLabel: state.insType === 'tp' ? '三保' : '全保',
+        items: items.filter((i) => !i.hideZero || i.val > 0)
+      };
       renderTcoCompare(km, parking, tunnel, hourly, wash, driver);
       renderCars(); renderRoutes(); renderKmBuilder();
       if (quizStep >= QUIZ_QUESTIONS.length) renderQuiz();
@@ -2308,6 +2354,304 @@
       const s = state.latestSummary; if (!s) return;
       const text = `【香港養車試算估算摘要】\n首次入手門檻估算：約 HK$${s.entryThreshold.toLocaleString()}\n每月養車總開支估算：HK$${Math.round(s.totalMonthly).toLocaleString()} / 月\n・固定開支（唔出車都要俾）：$${Math.round(s.standingMonthly).toLocaleString()}/月\n・行車浮動（折後油電/隧道/時租/保養）：$${Math.round(s.runningMonthly).toLocaleString()}/月\n（設定：泊車 $${s.parking.toLocaleString()} · 隧道 $${s.tunnel.toLocaleString()} · 每月 ${s.km} km · 折後油價 $${s.fuelPrice}/L；保費為粗略估算，以報價為準）`;
       copyTextFallback(text, '已複製試算摘要，可直接貼上 WhatsApp！');
+    }
+
+    // ==================== SHAREABLE CAR COST PNG CARD GENERATOR ====================
+    let lastShareBlob = null;
+    let lastShareObjectUrl = null;
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function renderCostCardBlob(s) {
+      return new Promise((resolve) => {
+        const W = 1080, H = 1350;
+        const canvas = document.createElement('canvas');
+        canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        const fontSans = '-apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+        const fontMono = 'ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace';
+
+        // Rich Obsidian background gradient
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#0B0C10');
+        bg.addColorStop(0.55, '#11131A');
+        bg.addColorStop(1, '#090A0E');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle ambient blue/emerald radial glow (top-right)
+        const glow = ctx.createRadialGradient(W - 140, 140, 40, W - 140, 140, 460);
+        glow.addColorStop(0, 'rgba(0, 113, 227, 0.22)');
+        glow.addColorStop(1, 'rgba(0, 113, 227, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, 640);
+
+        // Subtle outer hairline frame
+        roundRectPath(ctx, 28, 28, W - 56, H - 56, 36);
+        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Header: [P] badge + title + date
+        roundRectPath(ctx, 72, 74, 58, 58, 14);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.strokeStyle = '#D92D20';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.fillStyle = '#D92D20';
+        ctx.font = `900 36px ${fontSans}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('P', 101, 105);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `800 32px ${fontSans}`;
+        ctx.fillText('香港揸車養車成本估算卡', 150, 92);
+        ctx.fillStyle = 'rgba(255,255,255,0.55)';
+        ctx.font = `500 20px ${fontMono}`;
+        const today = new Date().toISOString().slice(0, 10);
+        ctx.fillText(`HK CAR COST · ${today}`, 150, 124);
+
+        // Status pill (top-right)
+        roundRectPath(ctx, W - 266, 80, 194, 46, 23);
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(W - 238, 103, 7, 0, Math.PI * 2);
+        ctx.fillStyle = s.statusColor;
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `700 22px ${fontSans}`;
+        ctx.textAlign = 'left';
+        ctx.fillText(s.statusText, W - 220, 104);
+
+        // Quick config tags
+        ctx.fillStyle = 'rgba(255,255,255,0.68)';
+        ctx.font = `600 22px ${fontSans}`;
+        const shortDriver = (s.driverLabel || '').split('（')[0];
+        ctx.fillText(`${s.typeLabel}  ·  車價 $${s.price.toLocaleString()}  ·  ${s.insLabel}  ·  ${shortDriver}  ·  ${s.km.toLocaleString()} km/月`, 72, 186);
+
+        // Hero Main Card with Donut Chart + Total
+        roundRectPath(ctx, 72, 224, W - 144, 290, 30);
+        ctx.fillStyle = 'rgba(255,255,255,0.05)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Donut chart inside hero card
+        const cx = 216, cy = 369, radius = 92;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+        ctx.lineWidth = 24;
+        ctx.stroke();
+
+        let startA = -Math.PI / 2;
+        const tot = s.totalMonthly > 0 ? s.totalMonthly : 1;
+        s.items.forEach((item) => {
+          const slice = (item.val / tot) * Math.PI * 2;
+          if (slice <= 0.004) return;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, startA, startA + slice);
+          ctx.strokeStyle = item.color;
+          ctx.lineWidth = 24;
+          ctx.stroke();
+          startA += slice;
+        });
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(255,255,255,0.55)';
+        ctx.font = `600 18px ${fontSans}`;
+        ctx.fillText('每公里約', cx, cy - 16);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `800 32px ${fontMono}`;
+        ctx.fillText(`$${s.perKm.toFixed(1)}`, cx, cy + 20);
+
+        // Hero total numbers
+        ctx.textAlign = 'left';
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        ctx.font = `600 24px ${fontSans}`;
+        ctx.fillText(s.periodLabel, 368, 304);
+
+        const dispTotal = Math.round(s.totalMonthly * s.mult);
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        ctx.font = `700 34px ${fontMono}`;
+        ctx.fillText('HK$', 368, 392);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `900 94px ${fontMono}`;
+        ctx.fillText(dispTotal.toLocaleString(), 444, 382);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.55)';
+        ctx.font = `500 21px ${fontSans}`;
+        ctx.fillText(`預計 1 年折舊參考（約 15%）：$${s.depYear.toLocaleString()}`, 368, 456);
+
+        // Entry Threshold Highlight Box
+        roundRectPath(ctx, 72, 540, W - 144, 128, 24);
+        ctx.fillStyle = 'rgba(0, 113, 227, 0.14)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#7DD3FC';
+        ctx.font = `700 23px ${fontSans}`;
+        ctx.fillText('首次出車入手門檻（落地現金估算）', 106, 586);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `900 40px ${fontMono}`;
+        ctx.fillText(`HK$${s.entryThreshold.toLocaleString()}`, W - 106, 588);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = 'rgba(255,255,255,0.72)';
+        ctx.font = `500 19px ${fontSans}`;
+        ctx.fillText(s.entryDetail.slice(0, 56), 106, 632);
+
+        // 3 Mini KPI Columns
+        const kpis = [
+          { label: '固定（唔出車）', val: `$${Math.round(s.standingMonthly).toLocaleString()}/月`, color: '#FFFFFF' },
+          { label: '行車浮動', val: `$${Math.round(s.runningMonthly).toLocaleString()}/月`, color: '#34D399' },
+          { label: '約等於搭的士', val: `${s.taxiRides} 程/月`, color: '#FBBF24' }
+        ];
+        const kw = (W - 144 - 32) / 3;
+        kpis.forEach((k, idx) => {
+          const kx = 72 + idx * (kw + 16);
+          roundRectPath(ctx, kx, 694, kw, 108, 22);
+          ctx.fillStyle = 'rgba(255,255,255,0.05)';
+          ctx.fill();
+          ctx.textAlign = 'left';
+          ctx.fillStyle = 'rgba(255,255,255,0.55)';
+          ctx.font = `600 20px ${fontSans}`;
+          ctx.fillText(k.label, kx + 24, 732);
+          ctx.fillStyle = k.color;
+          ctx.font = `800 30px ${fontMono}`;
+          ctx.fillText(k.val, kx + 24, 772);
+        });
+
+        // Itemized Breakdown Card
+        roundRectPath(ctx, 72, 828, W - 144, 342, 26);
+        ctx.fillStyle = 'rgba(255,255,255,0.04)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = 'rgba(255,255,255,0.55)';
+        ctx.font = `700 20px ${fontSans}`;
+        ctx.fillText('開支項目明細估算', 106, 868);
+
+        const rowStart = 910;
+        const rowH = Math.min(41, 240 / Math.max(1, s.items.length));
+        s.items.slice(0, 7).forEach((item, idx) => {
+          const y = rowStart + idx * rowH;
+          const pct = Math.round((item.val / tot) * 100);
+          ctx.beginPath();
+          ctx.arc(116, y, 7, 0, Math.PI * 2);
+          ctx.fillStyle = item.color;
+          ctx.fill();
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = 'rgba(255,255,255,0.88)';
+          ctx.font = `600 22px ${fontSans}`;
+          ctx.fillText(item.label, 138, y + 1);
+
+          // Mini proportion bar
+          const bx = 560, bw = 200;
+          roundRectPath(ctx, bx, y - 5, bw, 10, 5);
+          ctx.fillStyle = 'rgba(255,255,255,0.08)';
+          ctx.fill();
+          roundRectPath(ctx, bx, y - 5, Math.max(6, (item.val / tot) * bw), 10, 5);
+          ctx.fillStyle = item.color;
+          ctx.fill();
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = `700 22px ${fontMono}`;
+          ctx.fillText(`$${Math.round(item.val * s.mult).toLocaleString()} (${pct}%)`, W - 106, y + 1);
+        });
+
+        // Footer disclaimer + slogan + URL
+        ctx.textAlign = 'left';
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.font = `500 18px ${fontSans}`;
+        ctx.fillText('※ 所有金額均為香港市場參考估算；保費為粗略估算，實際以保險公司報價為準；油費以折後油價估算。', 72, 1218);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `800 26px ${fontSans}`;
+        ctx.fillText('玩車為樂趣，小心為上。小心揸車，馬路見！', 72, 1272);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#38BDF8';
+        ctx.font = `700 22px ${fontMono}`;
+        ctx.fillText('inksanmini.github.io/hkcarcost', W - 72, 1272);
+
+        canvas.toBlob((blob) => resolve(blob), 'image/png');
+      });
+    }
+
+    async function openShareImageModal() {
+      const s = state.latestSummary; if (!s) return;
+      const blob = await renderCostCardBlob(s);
+      if (!blob) { showToast('未能生成圖片，請再試一次'); return; }
+      lastShareBlob = blob;
+      if (lastShareObjectUrl) URL.revokeObjectURL(lastShareObjectUrl);
+      lastShareObjectUrl = URL.createObjectURL(blob);
+      document.getElementById('share-img-preview').src = lastShareObjectUrl;
+      document.getElementById('share-img-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeShareImageModal() {
+      document.getElementById('share-img-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    async function shareCostImage() {
+      if (!lastShareBlob) return;
+      const file = new File([lastShareBlob], 'hk-car-cost-estimate.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: '香港養車成本估算', text: '我嘅香港養車成本估算卡 — 玩車為樂趣，小心為上！' });
+          showToast('已開啟分享面板');
+          return;
+        } catch (e) {
+          if (e && e.name === 'AbortError') return;
+        }
+      }
+      downloadCostImage();
+      showToast('此裝置不支援直接分享圖片，已自動為你下載 PNG！');
+    }
+    function downloadCostImage() {
+      if (!lastShareObjectUrl) return;
+      const a = document.createElement('a');
+      a.href = lastShareObjectUrl;
+      a.download = 'hk-car-cost-estimate.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('已下載養車成本圖片 (PNG)');
+    }
+    async function copyCostImage() {
+      if (!lastShareBlob) return;
+      if (navigator.clipboard && window.ClipboardItem) {
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': lastShareBlob })]);
+          showToast('已複製圖片！可以直接貼上 WhatsApp / IG / Threads');
+          return;
+        } catch (e) {}
+      }
+      downloadCostImage();
+      showToast('瀏覽器唔支援直接複製圖片，已為你下載 PNG');
     }
 
     function copyShareLink() {
@@ -2874,7 +3218,7 @@
         el.addEventListener('click', (e) => { if (e.target === el) { el.classList.add('hidden'); document.body.style.overflow = ''; } });
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { closeCompareModal(); closeCarDetail(); closeCarPicker(); closeSpotlight(); closeMobileMenu(); }
+        if (e.key === 'Escape') { closeCompareModal(); closeCarDetail(); closeCarPicker(); closeSpotlight(); closeShareImageModal(); closeMobileMenu(); }
         if ((e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
           e.preventDefault();
           openSpotlight();
