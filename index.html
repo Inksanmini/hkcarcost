@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>香港揸車養車成本手冊｜入手門檻 · 5 題揀車 · 36 款二手車比較 · 16 條路線</title>
-  <meta name="description" content="專為香港 P 牌新手及二手車買家而設：即時搜尋 36 款熱門二手車與 16 條路線、5 題引導揀車、養車成本與入手門檻估算計算機、全港隧道費速查、最多 5 車並排比較及買車防伏清單。" />
+  <title>香港揸車養車成本手冊｜入手門檻 · 5 題揀車 · 36 款二手車比較 · 18 條路線</title>
+  <meta name="description" content="專為香港 P 牌新手及二手車買家而設：即時搜尋 36 款熱門二手車與 18 條路線、5 題引導揀車、養車成本與入手門檻估算計算機、全港隧道費速查、最多 5 車並排比較及買車防伏清單。" />
   <meta name="robots" content="index, follow" />
 
   <!-- Inline SVG [P] Favicon -->
@@ -15,12 +15,12 @@
   <meta property="og:url" content="https://inksanmini.github.io/hkcarcost/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_HK" />
-  <meta property="og:title" content="香港揸車養車成本手冊｜入手門檻 · 36 款二手車 · 16 條遊車河路線" />
-  <meta property="og:description" content="計清香港首次出車入手門檻、全港隧道費、泊車油電同每月養車估算！附即時搜尋、5 題引導揀車、36 款二手車詳細規格與 5 車並排比較、16 條路線 KM 估算、P 牌須知及防伏清單。" />
+  <meta property="og:title" content="香港揸車養車成本手冊｜入手門檻 · 36 款二手車 · 18 條遊車河路線" />
+  <meta property="og:description" content="計清香港首次出車入手門檻、全港隧道費、泊車油電同每月養車估算！附即時搜尋、5 題引導揀車、36 款二手車詳細規格與 5 車並排比較、18 條路線 KM 估算、P 牌須知及防伏清單。" />
   <meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Ma_Wan%2C_Tung_Wan_Beach_at_night_%28Hong_Kong%29.jpg/960px-Ma_Wan%2C_Tung_Wan_Beach_at_night_%28Hong_Kong%29.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="香港揸車養車成本手冊｜入手門檻 · 36 款二手車估算" />
-  <meta name="twitter:description" content="專為香港 P 牌及二手車買家設計嘅養車成本估算、5 題揀車、36 款二手車多車比較與 16 條遊車河路線。" />
+  <meta name="twitter:description" content="專為香港 P 牌及二手車買家設計嘅養車成本估算、5 題揀車、36 款二手車多車比較與 18 條遊車河路線。" />
   <meta name="theme-color" content="#0A0A0C" />
 
   <!-- Structured Data (SEO) -->
@@ -32,7 +32,7 @@
     "inLanguage": "zh-HK",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Web",
-    "description": "專為香港 P 牌新手及二手車買家設計嘅互動養車成本與入手門檻估算工具，收錄 36 款香港熱門二手車資料估算、5 題揀車測驗、16 條遊車河路線及買車防伏清單。",
+    "description": "專為香港 P 牌新手及二手車買家設計嘅互動養車成本與入手門檻估算工具，收錄 36 款香港熱門二手車資料估算、5 題揀車測驗、18 條遊車河路線及買車防伏清單。",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -180,18 +180,13 @@
       transition: stroke-dasharray 0.55s cubic-bezier(0.16, 1, 0.3, 1), stroke-dashoffset 0.55s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* HK Parallel Road & KM Marker Flow */
-    @keyframes roadDash { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -48; } }
-    .road-dash-anim { animation: roadDash 1.5s linear infinite; }
+    /* HK Parallel Road & KM Marker Lines (Static — road markings stay still while cars move) */
+    .road-dash-anim { animation: none; }
 
-    @keyframes laneFlow {
-      from { background-position: 0 0; }
-      to { background-position: -48px 0; }
-    }
     .km-lane-flow {
       background-image: repeating-linear-gradient(90deg, currentColor 0 18px, transparent 18px 36px);
       background-size: 36px 2px;
-      animation: laneFlow 1.7s linear infinite;
+      animation: none;
     }
 
     /* Mini Car Gliding Smoothly Along KM Divider Lanes */
@@ -337,7 +332,7 @@
           <a href="#car-finder" class="hover:text-white transition">5 題揀車</a>
           <a href="#calculator" class="hover:text-white transition">養車配置器</a>
           <a href="#cars" class="hover:text-white transition">36 款二手車</a>
-          <a href="#routes" class="hover:text-white transition">16 條路線</a>
+          <a href="#routes" class="hover:text-white transition">18 條路線</a>
           <a href="#checklist" class="hover:text-white transition">防伏清單</a>
         </nav>
 
@@ -368,7 +363,7 @@
         <a href="#car-finder" onclick="closeMobileMenu()" class="px-3.5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/15 text-white">5 題引導揀車</a>
         <a href="#calculator" onclick="closeMobileMenu()" class="px-3.5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/15 text-white">養車配置器</a>
         <a href="#cars" onclick="closeMobileMenu()" class="px-3.5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/15 text-white">36 款二手車</a>
-        <a href="#routes" onclick="closeMobileMenu()" class="px-3.5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/15 text-white">16 條遊車河路線</a>
+        <a href="#routes" onclick="closeMobileMenu()" class="px-3.5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/15 text-white">18 條遊車河路線</a>
         <a href="#checklist" onclick="closeMobileMenu()" class="px-3.5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/15 text-white">買車防伏清單</a>
       </nav>
     </div>
@@ -426,7 +421,7 @@
           <span class="text-white/60">然後，安心出發。</span>
         </h1>
         <p class="text-base sm:text-lg text-white/80 max-w-2xl leading-relaxed font-normal">
-          唔再估估下——由首次落地入手門檻、全港隧道費、泊車與折後油費，到 5 題引導揀車、36 款香港熱門二手車資料估算（一撳即可加入計算機）與 16 條路線 KM 估算，一頁清清楚楚。
+          唔再估估下——由首次落地入手門檻、全港隧道費、泊車與折後油費，到 5 題引導揀車、36 款香港熱門二手車資料估算（一撳即可加入計算機）與 18 條路線 KM 估算，一頁清清楚楚。
         </p>
 
         <div class="flex flex-wrap items-center gap-3 pt-2">
@@ -1131,7 +1126,7 @@
                     <div class="flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-hkAmber text-white text-[11px] font-bold flex items-center justify-center shrink-0">C</span><h5 class="text-xs font-bold text-ink">假日遊車河（來回）</h5><span id="km-leisure-sub" class="ml-auto font-mono text-xs font-bold text-hkAmber tabular-nums">0 km/月</span></div>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div class="sm:col-span-2">
-                        <label for="leisure-select" class="block text-[11px] font-semibold text-muted mb-1">遊車河路線（單程 KM，見下方 16 條路線）</label>
+                        <label for="leisure-select" class="block text-[11px] font-semibold text-muted mb-1">遊車河路線（單程 KM，見下方 18 條路線）</label>
                         <select id="leisure-select" onchange="renderKmBuilder()" class="w-full rounded-xl border border-[#D2D2D7] bg-white px-3 py-2.5 text-xs font-semibold text-ink focus:outline-none focus:border-appleBlue"></select>
                       </div>
                       <div>
@@ -1366,7 +1361,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-4">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-hkRoad text-white border-2 border-white shadow-sm shrink-0">
         <span class="font-mono text-[11px] font-black tracking-wider">KM 04</span>
-        <span class="text-[11px] font-bold">16 條遊車河路線</span>
+        <span class="text-[11px] font-bold">18 條遊車河路線</span>
       </div>
       <div class="relative flex-1 h-7 rounded-full bg-black/[0.04] border border-black/10 overflow-hidden">
         <div class="absolute inset-x-0 top-0.5 h-[1px] text-black/10 km-lane-flow"></div>
@@ -1379,29 +1374,29 @@
     </div>
   </div>
 
-  <!-- ==================== 03 16 大遊車河路線（MAGAZINE WIDE SHOWCASE）==================== -->
+  <!-- ==================== 03 18 大遊車河路線（MAGAZINE WIDE SHOWCASE）==================== -->
   <section id="routes" class="bg-white py-20 sm:py-24 reveal">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-black/10">
         <div>
-          <h2 class="text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-ink">香港 16 大遊車河路線</h2>
-          <p class="text-sm sm:text-base text-muted mt-2">先睇 5 條最熱門，撳「展開」睇晒全部 16 條。每條標明單程／來回約數 KM、隧道費、折後油電費估算、5 級難度、P 牌適合度同 Google Map。</p>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-ink">香港 18 大遊車河路線</h2>
+          <p class="text-sm sm:text-base text-muted mt-2">先睇 5 條最熱門，撳「展開」睇晒全部 18 條。每條標明單程／來回約數 KM、隧道費、折後油電費估算、5 級難度、P 牌適合度同 Google Map。</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="setRouteFilter('all')" data-diff="all" class="route-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ink text-white transition">全部 (16)</button>
+          <button onclick="setRouteFilter('all')" data-diff="all" class="route-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ink text-white transition">全部 (18)</button>
           <button onclick="setRouteFilter('新手練車')" data-diff="新手練車" class="route-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-surface text-ink hover:bg-black/5 transition">新手練車</button>
           <button onclick="setRouteFilter('輕鬆海景')" data-diff="輕鬆海景" class="route-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-surface text-ink hover:bg-black/5 transition">輕鬆海景</button>
           <button onclick="setRouteFilter('進階山路')" data-diff="進階山路" class="route-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-surface text-ink hover:bg-black/5 transition">進階山路</button>
           <select id="route-sort" onchange="renderRoutes()" class="rounded-full bg-surface border border-black/10 px-3 py-1.5 text-xs font-semibold text-ink focus:outline-none">
             <option value="default">預設排序</option><option value="km_asc">距離短到長</option><option value="km_desc">距離長到短</option><option value="diff_asc">難度易到難</option><option value="cost_asc">來回估算最平</option>
           </select>
-          <span class="text-xs font-mono text-appleBlue font-bold pl-2">已打卡 <span id="route-visited-count">0/16</span></span>
+          <span class="text-xs font-mono text-appleBlue font-bold pl-2">已打卡 <span id="route-visited-count">0/18</span></span>
         </div>
       </div>
 
       <div id="routes-grid" class="divide-y divide-black/10"></div>
       <div class="flex justify-center pt-4">
-        <button type="button" id="routes-expand-btn" onclick="toggleRoutesExpand()" class="btn-press px-8 py-3.5 rounded-full bg-obsidian text-white text-sm font-bold hover:bg-black shadow-lg">展開全部 16 條路線 ↓</button>
+        <button type="button" id="routes-expand-btn" onclick="toggleRoutesExpand()" class="btn-press px-8 py-3.5 rounded-full bg-obsidian text-white text-sm font-bold hover:bg-black shadow-lg">展開全部 18 條路線 ↓</button>
       </div>
     </div>
   </section>
@@ -1506,13 +1501,13 @@
     </div>
   </div>
 
-  <!-- ==================== GLOBAL SPOTLIGHT SEARCH MODAL (36 CARS + 16 ROUTES) ==================== -->
+  <!-- ==================== GLOBAL SPOTLIGHT SEARCH MODAL (36 CARS + 18 ROUTES) ==================== -->
   <div id="spotlight-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-md flex items-start justify-center pt-16 sm:pt-24 p-4" onclick="if(event.target===this)closeSpotlight()">
     <div class="bg-white rounded-[28px] w-full max-w-2xl max-h-[80vh] flex flex-col overflow-hidden shadow-2xl modal-pop">
       <div class="p-4 sm:p-5 border-b border-black/10 space-y-3">
         <div class="relative flex items-center">
           <svg class="w-5 h-5 text-appleBlue absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
-          <input id="spotlight-input" type="text" placeholder="即刻搜尋 36 款二手車或 16 條路線（例如 Jazz、7人、Model 3、石澳、中九龍）…" oninput="renderSpotlight()" class="w-full rounded-2xl bg-surface pl-11 pr-10 py-3.5 text-sm font-medium text-ink focus:outline-none focus:bg-white focus:ring-2 focus:ring-appleBlue" />
+          <input id="spotlight-input" type="text" placeholder="即刻搜尋 36 款二手車或 18 條路線（例如 Jazz、7人、Model 3、石澳、中九龍）…" oninput="renderSpotlight()" class="w-full rounded-2xl bg-surface pl-11 pr-10 py-3.5 text-sm font-medium text-ink focus:outline-none focus:bg-white focus:ring-2 focus:ring-appleBlue" />
           <button type="button" onclick="closeSpotlight()" aria-label="關閉搜尋" class="absolute right-2.5 w-8 h-8 rounded-full hover:bg-black/10 text-muted text-sm font-bold flex items-center justify-center">✕</button>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
@@ -1527,7 +1522,7 @@
       </div>
       <div id="spotlight-results" class="overflow-y-auto p-3 sm:p-4 space-y-4"></div>
       <div class="px-5 py-3 border-t border-black/10 bg-surface/60 flex items-center justify-between text-[11px] text-muted">
-        <span>支援同時搜尋 36 款車同 16 條遊車河路線</span>
+        <span>支援同時搜尋 36 款車同 18 條遊車河路線</span>
         <span class="font-mono">ESC 關閉</span>
       </div>
     </div>
@@ -1831,8 +1826,12 @@
       { code: '第 4 步', title: '買車後必做保養', items: [ { id: 'c13', text: '油車／混能車更換「五油三水」、風格及冷氣格，重新計保養周期。' }, { id: 'c14', text: '檢查 4 條車胎胎紋及 4 位數生產年份碼（如 2425 = 2025年第24週）。' }, { id: 'c15', text: '安裝前後行車記錄儀（車 Cam），確保遇事有片自保。' }, { id: 'c16', text: '貼妥「易通行 HKeToll」車輛貼並綁定自動繳費，免收隧道附加費。' }, { id: 'c17', text: '確認車內有齊有效行車證、P 牌（如適用）及緊急救車線／胎泵。' } ] }
     ];
 
+    ROUTES_DATA.push(
+      { no: 'R17', id: 'r17', name: '薄扶林 → 數碼港海濱公園（睇日落）', region: '港島南', diff: '輕鬆海景', diffLevel: 2, km: 9, tollRound: 0, distTime: '9 km · 約 20 分鐘', bestTime: '黃昏 17:15 – 18:45', mapQuery: 'Cyberport+Waterfront+Park+Hong+Kong', mapUrl: 'https://www.google.com/maps/dir/Pok+Fu+Lam/Cyberport+Waterfront+Park,+Hong+Kong', photo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Cyberport_sunet_19_2.jpg/960px-Cyberport_sunet_19_2.jpg', tips: [ '鋼綫灣面向西南海域，遠望南丫島同西博寮海峽，晴天日落海景開揚。', '數碼港道一帶車流比市區海濱少，新手慢車入去都幾舒服。', '海濱公園有大片草地同寵物友善區，放工放假帶家人或狗狗散步一流。' ], pitstop: '可泊數碼港商場停車場，再步行至海濱公園及餐廳醫肚。' },
+      { no: 'R18', id: 'r18', name: '屯門 → 浩和街（「港版邁阿密」睇日落）', region: '新界西', diff: '輕鬆海景', diffLevel: 1, km: 6, tollRound: 0, distTime: '6 km · 約 15 分鐘', bestTime: '日落時段 17:00 – 18:45', mapQuery: 'Ho+Wo+Street+Tuen+Mun+Hong+Kong', mapUrl: 'https://www.google.com/maps/dir/Tuen+Mun/Ho+Wo+Street,+Tuen+Mun,+Hong+Kong', photo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Tuen_Mun_Promenade_202102.jpg/960px-Tuen_Mun_Promenade_202102.jpg', tips: [ '浩和街毗鄰屯赤隧道入口，長堤海景＋草坪＋棕櫚樹被稱為「港版邁阿密」。', '全段路面平直開揚，極適合新手黃昏兜風睇日落及吹海風。', '假日下午人流同車流較多，留意路邊不准泊車標誌，切勿違泊擋路。' ], pitstop: '可泊附近合法錶位或屯門海濱／蝶翠峰周邊停車場，再散步到長堤影日落。' }
+    );
 
-    // ==================== GLOBAL SPOTLIGHT SEARCH (36 CARS + 16 ROUTES) ====================
+    // ==================== GLOBAL SPOTLIGHT SEARCH (36 CARS + 18 ROUTES) ====================
     function openSpotlight() {
       document.getElementById('spotlight-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
